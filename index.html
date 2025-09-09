@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添削くん - 表紙添削アプリ</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">添削くん</h1>
+            <p class="subtitle">表紙画像をアップロードして評価しよう</p>
+        </header>
+
+        <main class="main">
+            <!-- アップロード画面 -->
+            <div id="upload-section" class="upload-section">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <p class="upload-text">
+                            ここに画像をドラッグ<br>
+                            または
+                        </p>
+                        <button class="upload-btn" id="file-btn">ファイル選択</button>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+                </div>
+                
+                <div class="file-info" id="file-info" style="display: none;">
+                    <p id="file-name"></p>
+                    <p id="file-size"></p>
+                </div>
+            </div>
+
+            <!-- ローディング画面 -->
+            <div id="loading-section" class="loading-section" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">解析中...</p>
+                <p class="loading-estimate">約5秒で完了予定</p>
+            </div>
+
+            <!-- 結果表示画面 -->
+            <div id="result-section" class="result-section" style="display: none;">
+                <div class="score-display">
+                    <div class="total-score">
+                        <span class="score-label">総合スコア</span>
+                        <span class="score-value" id="total-score">--</span>
+                        <span class="score-unit">点</span>
+                    </div>
+                    
+                    <div class="detail-scores">
+                        <div class="score-item">
+                            <span class="item-label">文字</span>
+                            <span class="item-score" id="text-score">--</span>
+                            <span class="item-status" id="text-status">--</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="item-label">構図</span>
+                            <span class="item-score" id="composition-score">--</span>
+                            <span class="item-status" id="composition-status">--</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="item-label">色彩</span>
+                            <span class="item-score" id="color-score">--</span>
+                            <span class="item-status" id="color-status">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feedback-section">
+                    <h3>💡 改善アドバイス</h3>
+                    <div class="feedback-content" id="feedback-content">
+                        <!-- フィードバック内容がここに入る -->
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button class="retry-btn" id="retry-btn">別の画像を試す</button>
+                </div>
+            </div>
+
+            <!-- エラー画面 -->
+            <div id="error-section" class="error-section" style="display: none;">
+                <div class="error-content">
+                    <div class="error-icon">⚠️</div>
+                    <h3 class="error-title">エラーが発生しました</h3>
+                    <p class="error-message" id="error-message"></p>
+                    <button class="retry-btn" id="error-retry-btn">もう一度試す</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- みずしまださん連携準備済み -->
+    <script src="src/js/api.js"></script>
+    <script src="src/js/mock-api.js"></script>
+    <script src="src/js/ui.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>

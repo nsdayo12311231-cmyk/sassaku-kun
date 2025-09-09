@@ -1,0 +1,14 @@
+{
+  "name": "sassaku-kun",
+  "version": "1.0.0",
+  "description": "AI表紙添削アプリ - フロントエンド",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "build": "echo 'Static build complete'",
+    "start": "python -m http.server 3000"
+  },
+  "keywords": ["ai", "image", "analysis", "cover", "design"],
+  "author": "AI画像生成講座",
+  "license": "ISC"
+}
